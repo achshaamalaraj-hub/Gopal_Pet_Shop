@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gopal Pet Shop - Premium Neumorphic Experience</title>
+    <!-- Tailwind CSS for utility structures -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            purple: '#8b5cf6',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4',
+                            bg: '#e6eef8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Inter:wght@300..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for sleek icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Neumorphism design system tokens */
+        :root {
+            --nm-bg: #e6eef8;
+            --nm-light: #ffffff;
+            --nm-dark: #b8c4d9;
+            --nm-dark-soft: #c9d6ea;
+        }
+
+        body {
+            background-color: var(--nm-bg);
+            color: #334155;
+        }
+
+        /* Neumorphic Flat Outward Cards */
+        .nm-flat {
+            background: var(--nm-bg);
+            box-shadow: 12px 12px 24px var(--nm-dark), -12px -12px 24px var(--nm-light);
+        }
+
+        .nm-flat-sm {
+            background: var(--nm-bg);
+            box-shadow: 6px 6px 12px var(--nm-dark), -6px -6px 12px var(--nm-light);
+        }
+
+        /* Neumorphic Inward Sunken Wells */
+        .nm-inset {
+            background: var(--nm-bg);
+            box-shadow: inset 10px 10px 20px var(--nm-dark), inset -10px -10px 20px var(--nm-light);
+        }
+
+        .nm-inset-sm {
+            background: var(--nm-bg);
+            box-shadow: inset 4px 4px 8px var(--nm-dark), inset -4px -4px 8px var(--nm-light);
+        }
+
+        /* Interactive Tactile Neumorphic Buttons */
+        .nm-btn {
+            background: var(--nm-bg);
+            box-shadow: 8px 8px 16px var(--nm-dark), -8px -8px 16px var(--nm-light);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nm-btn:hover {
+            box-shadow: 4px 4px 8px var(--nm-dark), -4px -4px 8px var(--nm-light);
+            transform: translateY(1px);
+        }
+
+        .nm-btn:active, .nm-btn.active {
+            box-shadow: inset 5px 5px 10px var(--nm-dark), inset -5px -5px 10px var(--nm-light);
+            transform: translateY(2px);
+        }
+
+        /* Accent buttons with soft glowing shadows */
+        .nm-btn-accent {
+            background: linear-gradient(135deg, #fb923c, #ec4899);
+            box-shadow: 6px 6px 15px rgba(236, 72, 153, 0.3), -6px -6px 15px rgba(255, 255, 255, 0.8);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+        }
+
+        .nm-btn-accent:hover {
+            opacity: 0.95;
+            box-shadow: 3px 3px 8px rgba(236, 72, 153, 0.4), -3px -3px 8px rgba(255, 255, 255, 0.8);
+        }
+
+        .nm-btn-accent:active {
+            box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.15);
+            transform: scale(0.98);
+        }
+
+        /* Neumorphic text focus styling */
+        .nm-input {
+            background: var(--nm-bg);
+            box-shadow: inset 5px 5px 10px var(--nm-dark), inset -5px -5px 10px var(--nm-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nm-input:focus {
+            box-shadow: inset 3px 3px 6px var(--nm-dark), inset -3px -3px 6px var(--nm-light), 0 0 8px rgba(249, 115, 22, 0.15);
+            outline: none;
+        }
+
+        /* Ambient subtle blur to blend with the soft neumorphic cards */
+        .aurora-blend {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.45;
+            mix-blend-mode: color-burn;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .aurora-1 { background: radial-gradient(circle, #8b5cf6 0%, transparent 80%); }
+        .aurora-2 { background: radial-gradient(circle, #ec4899 0%, transparent 80%); }
+        .aurora-3 { background: radial-gradient(circle, #06b6d4 0%, transparent 80%); }
+
+        /* Custom premium scrollbars */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--nm-bg);
+            box-shadow: inset 2px 2px 5px var(--nm-dark), inset -2px -2px 5px var(--nm-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+            border: 2px solid var(--nm-bg);
+            box-shadow: 1px 1px 3px var(--nm-dark);
+        }
+    </style>
+</head>
+<body class="font-sans relative overflow-x-hidden min-h-screen flex flex-col px-2 sm:px-4">
+
+    <!-- Ambient background soft projections to enhance neumorphic depth -->
+    <div class="absolute top-0 left-0 w-[50vw] h-[50vw] aurora-blend aurora-1"></div>
+    <div class="absolute top-[20vh] right-0 w-[45vw] h-[45vw] aurora-blend aurora-2"></div>
+    <div class="absolute bottom-[10vh] left-[15vw] w-[40vw] h-[40vw] aurora-blend aurora-3"></div>
+
+    <!-- Floating Header as a Sleek Raised Dock -->
+    <header class="sticky top-4 z-50 transition-all duration-300 max-w-7xl mx-auto w-full my-4">
+        <div class="nm-flat rounded-3xl px-6 py-4 flex items-center justify-between border border-white/40">
+            <!-- Tactile Rounded Logo -->
+            <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center space-x-3 group">
+                <div class="w-12 h-12 rounded-2xl nm-inset flex items-center justify-center text-brand-500 transform group-hover:scale-105 transition-transform duration-300">
+                    <i class="fa-solid fa-paw text-2xl drop-shadow-[2px_2px_1px_rgba(255,255,255,0.8)]"></i>
+                </div>
+                <div>
+                    <span class="font-fredoka text-xl sm:text-2xl font-bold bg-gradient-to-r from-brand-600 to-pink-600 bg-clip-text text-transparent">Gopal Pet Shop</span>
+                    <p class="text-[9px] tracking-wider uppercase font-semibold text-slate-400">Where Tails Wag Happily</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Tabs (Raised items that sink when active) -->
+            <nav class="hidden md:flex items-center space-x-4 bg-[#e6eef8] p-1.5 rounded-2xl nm-inset-sm">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-xl font-fredoka font-medium text-slate-600 transition-all text-sm active">Home</button>
+                <button onclick="navigateTo('about')" id="nav-about" class="nav-btn px-4 py-2 rounded-xl font-fredoka font-medium text-slate-600 transition-all text-sm">About Us</button>
+                <button onclick="navigateTo('gallery')" id="nav-gallery" class="nav-btn px-4 py-2 rounded-xl font-fredoka font-medium text-slate-600 transition-all text-sm">Pets Gallery</button>
+                <button onclick="navigateTo('services')" id="nav-services" class="nav-btn px-4 py-2 rounded-xl font-fredoka font-medium text-slate-600 transition-all text-sm">Services</button>
+                <button onclick="navigateTo('contact')" id="nav-contact" class="nav-btn px-4 py-2 rounded-xl font-fredoka font-medium text-slate-600 transition-all text-sm">Contact Us</button>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="hidden md:block">
+                <button onclick="navigateTo('gallery')" class="px-6 py-2.5 rounded-2xl nm-btn-accent font-fredoka font-semibold text-sm">
+                    Adopt a Pet <i class="fa-solid fa-heart ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Hamburger Trigger -->
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-3 rounded-2xl nm-btn text-slate-600 focus:outline-none" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars-staggered text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-3 max-w-full mx-auto p-4 rounded-3xl nm-flat border border-white/40 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" id="m-nav-home" class="block w-full text-left px-4 py-3 rounded-xl font-fredoka text-base font-medium text-slate-700 transition-all">Home</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu();" id="m-nav-about" class="block w-full text-left px-4 py-3 rounded-xl font-fredoka text-base font-medium text-slate-700 transition-all">About Us</button>
+            <button onclick="navigateTo('gallery'); toggleMobileMenu();" id="m-nav-gallery" class="block w-full text-left px-4 py-3 rounded-xl font-fredoka text-base font-medium text-slate-700 transition-all">Pets Gallery</button>
+            <button onclick="navigateTo('services'); toggleMobileMenu();" id="m-nav-services" class="block w-full text-left px-4 py-3 rounded-xl font-fredoka text-base font-medium text-slate-700 transition-all">Services</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu();" id="m-nav-contact" class="block w-full text-left px-4 py-3 rounded-xl font-fredoka text-base font-medium text-slate-700 transition-all">Contact Us</button>
+            <div class="pt-2">
+                <button onclick="navigateTo('gallery'); toggleMobileMenu();" class="w-full py-3 rounded-2xl nm-btn-accent font-fredoka font-semibold text-center text-sm">
+                    Adopt a Pet <i class="fa-solid fa-heart ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container with dynamic routing -->
+    <main class="flex-grow z-10 w-full max-w-7xl mx-auto py-6">
+
+        <!-- ============================================= -->
+        <!-- ============================================= -->
+        <section id="view-home" class="page-view space-y-20 pb-20">
+            <!-- Hero Banner Hero Section -->
+            <div class="px-4 pt-4">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Text Info Column -->
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                        <span class="inline-flex items-center space-x-2 px-4 py-2 rounded-full nm-inset-sm text-brand-700 font-fredoka font-semibold text-xs uppercase tracking-wide">
+                            <i class="fa-solid fa-sparkles text-amber-500 mr-1.5"></i> Neumorphic Pet Care Center
+                        </span>
+                        <h1 class="font-fredoka text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-slate-900 drop-shadow-[2px_2px_0_rgba(255,255,255,0.8)]">
+                            Your Trusted <br class="hidden sm:inline">
+                            <span class="bg-gradient-to-r from-brand-500 via-pink-500 to-purple-600 bg-clip-text text-transparent">Pet Companion</span>
+                        </h1>
+                        <p class="font-fredoka text-xl text-brand-600 font-medium tracking-wide">"Healthy Pets, Happy Homes"</p>
+                        <p class="text-slate-600 max-w-lg mx-auto lg:mx-0 leading-relaxed text-sm">
+                            Discover a world of happy tails, healthy lives, and sweet purrs. From playful puppies to majestic fish, our certified pet care center bridges love and care with tactile elegance.
+                        </p>
+                        <!-- Hero CTA buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 pt-4">
+                            <button onclick="navigateTo('gallery')" class="w-full sm:w-auto px-8 py-4 rounded-2xl nm-btn-accent font-fredoka font-bold text-base">
+                                View Pets <i class="fa-solid fa-paw ml-2"></i>
+                            </button>
+                            <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-8 py-4 rounded-2xl nm-btn text-slate-700 font-fredoka font-bold text-base">
+                                Contact Us <i class="fa-solid fa-headset ml-2 text-brand-purple"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tactile Collage Showcase -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="grid grid-cols-2 gap-6 p-4">
+                            <!-- Column 1 -->
+                            <div class="space-y-6 pt-12">
+                                <div class="rounded-3xl p-3 nm-flat transform hover:scale-[1.02] transition-transform duration-300">
+                                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=500" alt="Happy Golden Retriever Dog" class="w-full h-44 object-cover rounded-2xl" onerror="this.src='https://placehold.co/500x380/ffedd5/ea580c?text=Dog'">
+                                </div>
+                                <div class="rounded-3xl p-6 nm-inset-sm text-center">
+                                    <i class="fa-solid fa-rabbit text-4xl text-brand-purple mb-2 drop-shadow-[1px_1px_0_#fff]"></i>
+                                    <h4 class="font-fredoka font-bold text-slate-800 text-base">Gentle Rabbits</h4>
+                                    <p class="text-xs text-slate-500">Soft and lovely</p>
+                                </div>
+                            </div>
+                            <!-- Column 2 -->
+                            <div class="space-y-6">
+                                <div class="rounded-3xl p-6 nm-inset-sm text-center">
+                                    <i class="fa-solid fa-feather text-4xl text-cyan-500 mb-2 drop-shadow-[1px_1px_0_#fff]"></i>
+                                    <h4 class="font-fredoka font-bold text-slate-800 text-base">Beautiful Birds</h4>
+                                    <p class="text-xs text-slate-500">Chirpy & interactive</p>
+                                </div>
+                                <div class="rounded-3xl p-3 nm-flat transform hover:scale-[1.02] transition-transform duration-300">
+                                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=500" alt="Cute Sleeping Cat" class="w-full h-44 object-cover rounded-2xl" onerror="this.src='https://placehold.co/500x380/fee2e2/ec4899?text=Cat'">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- absolute badge raised -->
+                        <div class="absolute -top-4 -right-2 p-4 rounded-3xl nm-flat flex items-center space-x-3 border border-white/60">
+                            <div class="w-10 h-10 rounded-2xl nm-inset flex items-center justify-center text-emerald-600">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">100% Certified</p>
+                                <p class="text-[10px] text-slate-400">Veterinary Checked</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Neumorphic Banner Section -->
+            <div class="p-8 rounded-3xl nm-flat border border-white/40">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="p-4 rounded-2xl nm-inset-sm">
+                        <p class="font-fredoka text-3xl sm:text-4xl font-extrabold text-brand-600" id="stats-customers">500+</p>
+                        <p class="text-slate-500 text-xs sm:text-sm font-medium mt-1">Happy Customers</p>
+                    </div>
+                    <div class="p-4 rounded-2xl nm-inset-sm">
+                        <p class="font-fredoka text-3xl sm:text-4xl font-extrabold text-pink-500" id="stats-pets">200+</p>
+                        <p class="text-slate-500 text-xs sm:text-sm font-medium mt-1">Pets Available</p>
+                    </div>
+                    <div class="p-4 rounded-2xl nm-inset-sm">
+                        <p class="font-fredoka text-3xl sm:text-4xl font-extrabold text-purple-600" id="stats-experience">10+</p>
+                        <p class="text-slate-500 text-xs sm:text-sm font-medium mt-1">Years Experience</p>
+                    </div>
+                    <div class="p-4 rounded-2xl nm-inset-sm">
+                        <p class="font-fredoka text-3xl sm:text-4xl font-extrabold text-cyan-500" id="stats-rating">4.9/5</p>
+                        <p class="text-slate-500 text-xs sm:text-sm font-medium mt-1">Google Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us raised tiles -->
+            <div class="px-4">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                    <span class="text-brand-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Our Core Commitment</span>
+                    <h2 class="font-fredoka text-3xl sm:text-4xl font-bold text-slate-900">Why Animal Lovers Choose Us</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="p-8 rounded-3xl nm-flat border border-white/40 hover:scale-[1.01] transition-all duration-300">
+                        <div class="w-16 h-16 rounded-2xl nm-inset text-brand-600 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="font-fredoka font-bold text-xl text-slate-800 mb-3">Compassionate Care</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">
+                            Every single puppy, kitty, or bird in our care is raised in an environment that values mental, physical, and emotional stability.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 2 -->
+                    <div class="p-8 rounded-3xl nm-flat border border-white/40 hover:scale-[1.01] transition-all duration-300">
+                        <div class="w-16 h-16 rounded-2xl nm-inset text-purple-600 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <h3 class="font-fredoka font-bold text-xl text-slate-800 mb-3">Certified Health Audits</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">
+                            No pet leaves our premises without a complete vet-signed health check, up-to-date vaccinations, and detailed deworming reports.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="p-8 rounded-3xl nm-flat border border-white/40 hover:scale-[1.01] transition-all duration-300">
+                        <div class="w-16 h-16 rounded-2xl nm-inset text-cyan-600 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="font-fredoka font-bold text-xl text-slate-800 mb-3">Lifetime Support Guide</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">
+                            Adopting from us is just the start! Enjoy priority helpline support for nutritional queries, standard behavior advice, and training tips.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Pets Dynamic Grid Container -->
+            <div class="px-4">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
+                    <div class="text-center sm:text-left space-y-2">
+                        <span class="text-pink-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Sweet Companions Waiting</span>
+                        <h2 class="font-fredoka text-3xl font-bold text-slate-900">Featured Pets For Adoption</h2>
+                    </div>
+                    <button onclick="navigateTo('gallery')" class="px-6 py-3 rounded-2xl nm-btn font-fredoka font-bold text-slate-700 flex items-center gap-2">
+                        View Complete Gallery <i class="fa-solid fa-arrow-right text-brand-600"></i>
+                    </button>
+                </div>
+
+                <!-- Loaded dynamically via JS -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="featured-pets-list"></div>
+            </div>
+
+            <!-- Pet Care Tips Section -->
+            <div class="px-4">
+                <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                    <span class="text-purple-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Gopal Wisdom Corner</span>
+                    <h2 class="font-fredoka text-3xl font-bold text-slate-900">Latest Pet Care Tips</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Blog Card 1 -->
+                    <div class="rounded-3xl p-4 nm-flat border border-white/40 space-y-4">
+                        <div class="h-44 rounded-2xl overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1595624871930-6e8537998592?auto=format&fit=crop&q=80&w=500" alt="Dog feed" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-brand-500 text-white font-fredoka font-bold text-[10px] px-3 py-1 rounded-full shadow">Nutrition</span>
+                        </div>
+                        <div class="space-y-3">
+                            <span class="text-slate-400 text-xs font-semibold"><i class="fa-regular fa-calendar-days mr-1.5"></i> June 4, 2026</span>
+                            <h4 class="font-fredoka font-bold text-slate-800 text-lg hover:text-brand-500 transition-colors">Perfect Summer Diet for Growing Dogs</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed line-clamp-2">Learn which superfoods keep your dog adequately hydrated and energetic during hot months.</p>
+                            <button onclick="showBlogModal('Perfect Summer Diet')" class="w-full py-2.5 rounded-xl nm-btn font-fredoka font-bold text-xs text-brand-600 text-center">
+                                Read Guide <i class="fa-solid fa-angle-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Blog Card 2 -->
+                    <div class="rounded-3xl p-4 nm-flat border border-white/40 space-y-4">
+                        <div class="h-44 rounded-2xl overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&q=80&w=500" alt="Cat grooming" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-pink-500 text-white font-fredoka font-bold text-[10px] px-3 py-1 rounded-full shadow">Grooming</span>
+                        </div>
+                        <div class="space-y-3">
+                            <span class="text-slate-400 text-xs font-semibold"><i class="fa-regular fa-calendar-days mr-1.5"></i> June 1, 2026</span>
+                            <h4 class="font-fredoka font-bold text-slate-800 text-lg hover:text-pink-500 transition-colors">Understanding Your Cat's Whisker Behavior</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed line-clamp-2">Whiskers aren't just for cuteness! Discover how they help feline sensory navigation.</p>
+                            <button onclick="showBlogModal('Understanding Feline Whiskers')" class="w-full py-2.5 rounded-xl nm-btn font-fredoka font-bold text-xs text-pink-600 text-center">
+                                Read Guide <i class="fa-solid fa-angle-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Blog Card 3 -->
+                    <div class="rounded-3xl p-4 nm-flat border border-white/40 space-y-4">
+                        <div class="h-44 rounded-2xl overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&q=80&w=500" alt="Fish" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-cyan-500 text-white font-fredoka font-bold text-[10px] px-3 py-1 rounded-full shadow">Aquatics</span>
+                        </div>
+                        <div class="space-y-3">
+                            <span class="text-slate-400 text-xs font-semibold"><i class="fa-regular fa-calendar-days mr-1.5"></i> May 25, 2026</span>
+                            <h4 class="font-fredoka font-bold text-slate-800 text-lg hover:text-cyan-500 transition-colors">5 Essential Steps to Keep Tank Water Pure</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed line-clamp-2">Fish thrive in precise pH levels. Avoid cloudy water and balance filter levels flawlessly.</p>
+                            <button onclick="showBlogModal('Keeping Tank Water Pure')" class="w-full py-2.5 rounded-xl nm-btn font-fredoka font-bold text-xs text-cyan-600 text-center">
+                                Read Guide <i class="fa-solid fa-angle-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neumorphic Testimonials Section -->
+            <div class="px-4">
+                <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                    <span class="text-brand-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Heartfelt Endorsements</span>
+                    <h2 class="font-fredoka text-3xl font-bold text-slate-900">What Our Happy Customers Say</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="p-8 rounded-3xl nm-flat border border-white/40 space-y-6 flex flex-col justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="p-1 rounded-2xl nm-inset-sm">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Samantha" class="w-12 h-12 rounded-xl object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-fredoka font-bold text-slate-800 text-sm">Samantha Fernando</h4>
+                                <p class="text-[10px] text-slate-400">Golden Retriever Owner</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed italic">
+                            "Adopting Bella from Gopal Pet Shop was a beautiful experience. The team was supportive, walked me through the food plans, and the veterinary certificate put my mind at ease instantly."
+                        </p>
+                        <div class="flex text-amber-400 text-xs gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="p-8 rounded-3xl nm-flat border border-white/40 space-y-6 flex flex-col justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="p-1 rounded-2xl nm-inset-sm">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Devinda" class="w-12 h-12 rounded-xl object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-fredoka font-bold text-slate-800 text-sm">Devinda Alwis</h4>
+                                <p class="text-[10px] text-slate-400">Persian Cat Dad</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed italic">
+                            "Their premium feline grooming service is top notch. My Persian cat is generally easily agitated, but Sarah handled him with gentle skill. His coat looks spectacular!"
+                        </p>
+                        <div class="flex text-amber-400 text-xs gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="p-8 rounded-3xl nm-flat border border-white/40 space-y-6 flex flex-col justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="p-1 rounded-2xl nm-inset-sm">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150" alt="Ruvini" class="w-12 h-12 rounded-xl object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-fredoka font-bold text-slate-800 text-sm">Ruvini Jayasundara</h4>
+                                <p class="text-[10px] text-slate-400">Exotic Fish Lover</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed italic">
+                            "Setting up my first marine aquarium felt incredibly overwhelming. Gopal Pet Shop custom delivered gorgeous healthy coral, live feed, and gave valuable guidelines."
+                        </p>
+                        <div class="flex text-amber-400 text-xs gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- ============================================= -->
+        <section id="view-about" class="page-view space-y-20 pb-20 hidden">
+            <div class="px-4">
+                <div class="text-center max-w-3xl mx-auto space-y-4">
+                    <span class="text-brand-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Meet the Heart and Hands</span>
+                    <h1 class="font-fredoka text-4xl sm:text-5xl font-extrabold text-slate-900 drop-shadow-[2px_2px_0_rgba(255,255,255,0.8)]">About Gopal Pet Shop</h1>
+                </div>
+
+                <!-- Story Block with Raised container -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mt-16">
+                    <div class="lg:col-span-6 space-y-6">
+                        <h2 class="font-fredoka text-3xl font-bold text-slate-800">How Our Journey Began</h2>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            In 2015, Gopal Pet Shop was founded under a simple baseline concept: <span class="text-brand-600 font-semibold">Every pet deserves structured safety, premium health, and eternal love.</span> What started as a modest neighborhood pet supply hub in Sri Lanka quickly morphed into a beautiful safe haven for adoptable birds, fish, small mammals, and healthy pups.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            Our team works in close coordination with government-registered breeders, expert avian nutritionists, and state-certified veterinarians to ensure you adopt a friend who is biologically happy, socially active, and healthy.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 pt-4">
+                            <div class="p-6 rounded-2xl nm-inset-sm">
+                                <h4 class="font-fredoka font-bold text-slate-800 text-base">Our Mission</h4>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">To match healthy pets with caring, loving families through transparency and educational support.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl nm-inset-sm">
+                                <h4 class="font-fredoka font-bold text-slate-800 text-base">Our Vision</h4>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">To build a global benchmark for ethical breeding, expert-level retail, and compassionate care.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Side with Neumorphic framing -->
+                    <div class="lg:col-span-6 relative p-4">
+                        <div class="p-4 rounded-3xl nm-flat border border-white/40">
+                            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=600" alt="Pet care center setting" class="w-full h-80 object-cover rounded-2xl">
+                        </div>
+                        <div class="absolute -bottom-4 -left-2 p-6 rounded-3xl nm-flat max-w-xs border border-white/60">
+                            <p class="font-fredoka font-bold text-brand-600 text-3xl drop-shadow-[1px_1px_0_#fff]">100%</p>
+                            <p class="text-xs font-bold text-slate-800 mt-1">Love & Care Promise</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neumorphic Timeline Tree -->
+            <div class="px-4">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h3 class="font-fredoka text-3xl font-bold text-slate-800">Our Timeline of Growth</h3>
+                    <p class="text-slate-500 text-xs mt-1">Tracing our beautiful journey since inception</p>
+                </div>
+
+                <div class="relative border-l-4 border-slate-300 ml-4 md:ml-32 space-y-12">
+                    <!-- Step 1 -->
+                    <div class="relative pl-8 md:pl-16">
+                        <div class="absolute -left-3 top-1 w-5 h-5 rounded-full nm-btn flex items-center justify-center text-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
+                        </div>
+                        <span class="absolute right-full mr-8 top-1 font-fredoka font-bold text-brand-600 hidden md:block text-lg">2015</span>
+                        <div class="p-6 rounded-2xl nm-flat border border-white/40 max-w-2xl">
+                            <h4 class="font-fredoka font-bold text-slate-800 text-base flex items-center gap-2">
+                                <span class="md:hidden text-xs bg-brand-200 text-brand-700 px-2 py-0.5 rounded">2015</span>
+                                Our Small Humble Beginning
+                            </h4>
+                            <p class="text-slate-500 text-xs mt-2">Established in Sri Lanka as a local boutique offering premium feed and accessories for puppies and kittens.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative pl-8 md:pl-16">
+                        <div class="absolute -left-3 top-1 w-5 h-5 rounded-full nm-btn flex items-center justify-center text-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                        </div>
+                        <span class="absolute right-full mr-8 top-1 font-fredoka font-bold text-purple-600 hidden md:block text-lg">2018</span>
+                        <div class="p-6 rounded-2xl nm-flat border border-white/40 max-w-2xl">
+                            <h4 class="font-fredoka font-bold text-slate-800 text-base flex items-center gap-2">
+                                <span class="md:hidden text-xs bg-purple-200 text-purple-700 px-2 py-0.5 rounded">2018</span>
+                                Veterinary Collaboration
+                            </h4>
+                            <p class="text-slate-500 text-xs mt-2">Began certified vet consultation partnerships to assure every adoptable pet goes through standard biological screening processes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative pl-8 md:pl-16">
+                        <div class="absolute -left-3 top-1 w-5 h-5 rounded-full nm-btn flex items-center justify-center text-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                        </div>
+                        <span class="absolute right-full mr-8 top-1 font-fredoka font-bold text-pink-600 hidden md:block text-lg">2022</span>
+                        <div class="p-6 rounded-2xl nm-flat border border-white/40 max-w-2xl">
+                            <h4 class="font-fredoka font-bold text-slate-800 text-base flex items-center gap-2">
+                                <span class="md:hidden text-xs bg-pink-200 text-pink-700 px-2 py-0.5 rounded">2022</span>
+                                Expanding Pet Boarding & Grooming
+                            </h4>
+                            <p class="text-slate-500 text-xs mt-2">Launched high-end grooming center with pet boarding units featuring real-time stream cameras for worried pet parents.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative pl-8 md:pl-16">
+                        <div class="absolute -left-3 top-1 w-5 h-5 rounded-full nm-btn flex items-center justify-center text-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                        </div>
+                        <span class="absolute right-full mr-8 top-1 font-fredoka font-bold text-cyan-600 hidden md:block text-lg">2026</span>
+                        <div class="p-6 rounded-2xl nm-flat border border-white/40 max-w-2xl">
+                            <h4 class="font-fredoka font-bold text-slate-800 text-base flex items-center gap-2">
+                                <span class="md:hidden text-xs bg-cyan-200 text-cyan-700 px-2 py-0.5 rounded">2026</span>
+                                Modern Digital Expansion
+                            </h4>
+                            <p class="text-slate-500 text-xs mt-2">Building easy-to-use search algorithms to filter adoptable sweethearts, reserve medical consultation slots, and buy feeds online.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neumorphic Values Cards -->
+            <div class="px-4">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-purple-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Our Core Pillars</span>
+                    <h3 class="font-fredoka text-3xl font-bold text-slate-800">Values that Drive Us</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="p-6 rounded-2xl nm-flat border border-white/40 text-center">
+                        <div class="w-12 h-12 rounded-full nm-inset text-red-500 flex items-center justify-center text-xl mx-auto mb-4">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h4 class="font-fredoka font-bold text-slate-800 mb-2">Love</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Every animal deserves unconditional affection, play, and positive attention.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl nm-flat border border-white/40 text-center">
+                        <div class="w-12 h-12 rounded-full nm-inset text-amber-500 flex items-center justify-center text-xl mx-auto mb-4">
+                            <i class="fa-solid fa-shield"></i>
+                        </div>
+                        <h4 class="font-fredoka font-bold text-slate-800 mb-2">Trust</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Full disclosure regarding age, lineage, medical checks, and compatibility.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl nm-flat border border-white/40 text-center">
+                        <div class="w-12 h-12 rounded-full nm-inset text-teal-500 flex items-center justify-center text-xl mx-auto mb-4">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h4 class="font-fredoka font-bold text-slate-800 mb-2">Quality</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Only the highest quality organic accessories, vet-certified foods, and supplies.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl nm-flat border border-white/40 text-center">
+                        <div class="w-12 h-12 rounded-full nm-inset text-indigo-500 flex items-center justify-center text-xl mx-auto mb-4">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h4 class="font-fredoka font-bold text-slate-800 mb-2">Care</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Continuous post-adoptive support ensuring you never feel alone raising your pet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Team raised bios -->
+            <div class="px-4">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-brand-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Meet Our Specialists</span>
+                    <h3 class="font-fredoka text-3xl font-bold text-slate-800">Dedicated Animal Care Team</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Member 1 -->
+                    <div class="rounded-3xl nm-flat border border-white/40 text-center p-6 group">
+                        <div class="p-2.5 rounded-3xl nm-inset-sm w-36 h-36 mx-auto mb-6 transform group-hover:scale-102 transition-all">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Gopal Perera" class="w-full h-full object-cover rounded-2xl">
+                        </div>
+                        <h4 class="font-fredoka font-bold text-slate-800 text-lg">Gopal Perera</h4>
+                        <p class="text-xs text-brand-600 font-semibold mt-1">Founder & Managing Director</p>
+                        <p class="text-xs text-slate-500 mt-4 leading-relaxed italic">"My vision is to see every household blessed with a happy pet companion."</p>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="rounded-3xl nm-flat border border-white/40 text-center p-6 group">
+                        <div class="p-2.5 rounded-3xl nm-inset-sm w-36 h-36 mx-auto mb-6 transform group-hover:scale-102 transition-all">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=300" alt="Dr. Priya" class="w-full h-full object-cover rounded-2xl">
+                        </div>
+                        <h4 class="font-fredoka font-bold text-slate-800 text-lg">Dr. Priya Silva</h4>
+                        <p class="text-xs text-brand-purple font-semibold mt-1">Lead Veterinary Consultant</p>
+                        <p class="text-xs text-slate-500 mt-4 leading-relaxed italic">"Ensuring comprehensive physical and preventative wellness for all adoption pets."</p>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="rounded-3xl nm-flat border border-white/40 text-center p-6 group">
+                        <div class="p-2.5 rounded-3xl nm-inset-sm w-36 h-36 mx-auto mb-6 transform group-hover:scale-102 transition-all">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=300" alt="Sarah" class="w-full h-full object-cover rounded-2xl">
+                        </div>
+                        <h4 class="font-fredoka font-bold text-slate-800 text-lg">Sarah Jayatissa</h4>
+                        <p class="text-xs text-brand-cyan font-semibold mt-1">Senior Feline & Canine Stylist</p>
+                        <p class="text-xs text-slate-500 mt-4 leading-relaxed italic">"Grooming is not just beauty; it is primary hygiene and sensory therapy."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- ============================================= -->
+        <section id="view-gallery" class="page-view space-y-12 pb-20 hidden">
+            <div class="px-4">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                    <span class="text-pink-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Meet Your Soulmate</span>
+                    <h1 class="font-fredoka text-4xl font-bold text-slate-900 drop-shadow-[2px_2px_0_rgba(255,255,255,0.8)]">Our Gorgeous Pet Gallery</h1>
+                    <p class="text-slate-500 text-xs">Every pet below is ready to match with their forever home. Search by name, breed, or click a category tab.</p>
+                </div>
+
+                <!-- Neumorphic Filtering & Search Controls -->
+                <div class="p-6 rounded-3xl nm-flat border border-white/40 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <!-- Sunken Search Bar -->
+                        <div class="md:col-span-6 relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </span>
+                            <input type="text" id="gallery-search" oninput="handleGalleryFilter()" placeholder="Search pet name, breed, or age..." class="w-full pl-11 pr-4 py-3 rounded-2xl nm-input text-xs">
+                        </div>
+
+                        <!-- Live Counter Badge -->
+                        <div class="md:col-span-6 flex justify-start md:justify-end">
+                            <span id="gallery-counter" class="text-xs font-fredoka font-bold text-brand-600 px-4 py-2 rounded-xl nm-inset-sm">Showing 10 Pets</span>
+                        </div>
+                    </div>
+
+                    <!-- Category Tab Controls (Tactile toggle strip) -->
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="setGalleryCategory('all')" id="cat-all" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn active">All Pets</button>
+                        <button onclick="setGalleryCategory('dogs')" id="cat-dogs" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn">Dogs</button>
+                        <button onclick="setGalleryCategory('cats')" id="cat-cats" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn">Cats</button>
+                        <button onclick="setGalleryCategory('birds')" id="cat-birds" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn">Birds</button>
+                        <button onclick="setGalleryCategory('rabbits')" id="cat-rabbits" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn">Rabbits</button>
+                        <button onclick="setGalleryCategory('fish')" id="cat-fish" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn">Fish</button>
+                        <button onclick="setGalleryCategory('hamsters')" id="cat-hamsters" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn">Hamsters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic grid items -->
+            <div class="px-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="pets-gallery-grid"></div>
+
+                <!-- Empty State -->
+                <div id="gallery-empty-state" class="hidden text-center py-16 rounded-3xl nm-inset space-y-4">
+                    <div class="w-14 h-14 rounded-full nm-flat flex items-center justify-center text-slate-400 mx-auto text-xl">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <h3 class="font-fredoka font-bold text-slate-700 text-lg">No matching companions found</h3>
+                    <p class="text-slate-400 text-xs">Try selecting another tab category or clearing your search.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- ============================================= -->
+        <section id="view-services" class="page-view space-y-20 pb-20 hidden">
+            <div class="px-4">
+                <div class="text-center max-w-3xl mx-auto space-y-4">
+                    <span class="text-brand-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Expert Pet Care Packages</span>
+                    <h1 class="font-fredoka text-4xl font-bold text-slate-900 drop-shadow-[2px_2px_0_rgba(255,255,255,0.8)]">Services Offered by Gopal</h1>
+                </div>
+
+                <!-- Tactile Service Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                    <!-- Grooming -->
+                    <div class="rounded-3xl p-5 nm-flat border border-white/40 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="h-44 rounded-2xl overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=500" alt="Grooming" class="w-full h-full object-cover">
+                                <span class="absolute bottom-3 left-3 bg-brand-500 text-white font-fredoka font-bold text-xs px-3 py-1 rounded-full shadow-md">Pet Grooming</span>
+                            </div>
+                            <p class="text-slate-500 text-xs leading-relaxed">
+                                Deep warm-water washing, custom detangling, skin hydration, claw trimming, and gentle ear cleaning executed by certified stylists.
+                            </p>
+                            <p class="text-brand-600 font-fredoka font-bold text-sm"><i class="fa-solid fa-tag mr-1"></i> Starting at $35</p>
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="openBookingModal('Pet Grooming', 35)" class="w-full py-3 rounded-xl nm-btn font-fredoka font-semibold text-center text-xs text-brand-700">Book Grooming Session</button>
+                        </div>
+                    </div>
+
+                    <!-- Adoption Assistance -->
+                    <div class="rounded-3xl p-5 nm-flat border border-white/40 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="h-44 rounded-2xl overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1482066490729-6f26115b60db?auto=format&fit=crop&q=80&w=500" alt="Adoption Guidance" class="w-full h-full object-cover">
+                                <span class="absolute bottom-3 left-3 bg-pink-500 text-white font-fredoka font-bold text-xs px-3 py-1 rounded-full shadow-md">Adoption Audit</span>
+                            </div>
+                            <p class="text-slate-500 text-xs leading-relaxed">
+                                One-on-one compatibility mapping your household schedule, home layout, and lifestyle with our adoptable pet species.
+                            </p>
+                            <p class="text-pink-600 font-fredoka font-bold text-sm"><i class="fa-solid fa-tag mr-1"></i> Starting at Free (Donations Welcome)</p>
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="openBookingModal('Adoption Consultation', 0)" class="w-full py-3 rounded-xl nm-btn font-fredoka font-semibold text-center text-xs text-pink-600">Schedule Consultation</button>
+                        </div>
+                    </div>
+
+                    <!-- Boarding -->
+                    <div class="rounded-3xl p-5 nm-flat border border-white/40 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="h-44 rounded-2xl overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=500" alt="Pet Hotel" class="w-full h-full object-cover">
+                                <span class="absolute bottom-3 left-3 bg-cyan-500 text-white font-fredoka font-bold text-xs px-3 py-1 rounded-full shadow-md">Pet Boarding</span>
+                            </div>
+                            <p class="text-slate-500 text-xs leading-relaxed">
+                                Climate-controlled luxury suites with veterinary inspections, healthy dietary feed, and fun outdoor playground hours.
+                            </p>
+                            <p class="text-cyan-600 font-fredoka font-bold text-sm"><i class="fa-solid fa-tag mr-1"></i> Starting at $50 / Day</p>
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="openBookingModal('Pet Boarding', 50)" class="w-full py-3 rounded-xl nm-btn font-fredoka font-semibold text-center text-xs text-cyan-600">Book Boarding Suite</button>
+                        </div>
+                    </div>
+
+                    <!-- Vet -->
+                    <div class="rounded-3xl p-5 nm-flat border border-white/40 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="h-44 rounded-2xl overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&q=80&w=500" alt="Veterinary" class="w-full h-full object-cover">
+                                <span class="absolute bottom-3 left-3 bg-purple-500 text-white font-fredoka font-bold text-xs px-3 py-1 rounded-full shadow-md">Vet Checkup</span>
+                            </div>
+                            <p class="text-slate-500 text-xs leading-relaxed">
+                                Routine physical health audits, vaccination schedules, nutritional planning, and primary preventative checks.
+                            </p>
+                            <p class="text-purple-600 font-fredoka font-bold text-sm"><i class="fa-solid fa-tag mr-1"></i> Starting at $40</p>
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="openBookingModal('Vet Consultation', 40)" class="w-full py-3 rounded-xl nm-btn font-fredoka font-semibold text-center text-xs text-purple-600">Book Vet Checkup</button>
+                        </div>
+                    </div>
+
+                    <!-- Training -->
+                    <div class="rounded-3xl p-5 nm-flat border border-white/40 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="h-44 rounded-2xl overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&q=80&w=500" alt="Dog training" class="w-full h-full object-cover">
+                                <span class="absolute bottom-3 left-3 bg-brand-600 text-white font-fredoka font-bold text-xs px-3 py-1 rounded-full shadow-md">Positive Training</span>
+                            </div>
+                            <p class="text-slate-500 text-xs leading-relaxed">
+                                Foundations covering basic commands, social behavior modification, leash control, and house boundaries.
+                            </p>
+                            <p class="text-brand-600 font-fredoka font-bold text-sm"><i class="fa-solid fa-tag mr-1"></i> Starting at $65 / Lesson</p>
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="openBookingModal('Pet Training', 65)" class="w-full py-3 rounded-xl nm-btn font-fredoka font-semibold text-center text-xs text-brand-600">Book Training Lesson</button>
+                        </div>
+                    </div>
+
+                    <!-- Accessories -->
+                    <div class="rounded-3xl p-5 nm-flat border border-white/40 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="h-44 rounded-2xl overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=500" alt="Supplies" class="w-full h-full object-cover">
+                                <span class="absolute bottom-3 left-3 bg-indigo-500 text-white font-fredoka font-bold text-xs px-3 py-1 rounded-full shadow-md">Accessories & Toys</span>
+                            </div>
+                            <p class="text-slate-500 text-xs leading-relaxed">
+                                Certified grain-free kibbles, durable scratching structures, organic cognitive toys, and tailored cages.
+                            </p>
+                            <p class="text-slate-500 font-fredoka font-bold text-xs">Varies on Choice</p>
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="navigateTo('contact')" class="w-full py-3 rounded-xl nm-btn font-fredoka font-semibold text-center text-xs text-indigo-600">Enquire For Delivery</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operating Workflow Steps -->
+            <div class="px-4">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-purple-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Tactile Process Workflow</span>
+                    <h3 class="font-fredoka text-3xl font-bold text-slate-800">How Our Services Flow</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Step 1 -->
+                    <div class="p-6 rounded-2xl nm-flat border border-white/40 text-center relative space-y-4">
+                        <div class="w-12 h-12 rounded-2xl nm-inset text-brand-500 font-fredoka font-bold flex items-center justify-center text-lg mx-auto">1</div>
+                        <h4 class="font-fredoka font-bold text-slate-800 text-base">Select Slot</h4>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">Choose your targeted care package and enter details online securely.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="p-6 rounded-2xl nm-flat border border-white/40 text-center relative space-y-4">
+                        <div class="w-12 h-12 rounded-2xl nm-inset text-purple-500 font-fredoka font-bold flex items-center justify-center text-lg mx-auto">2</div>
+                        <h4 class="font-fredoka font-bold text-slate-800 text-base">Vet Approval</h4>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">Our in-house staff approves times and maps out appropriate stylist gear.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="p-6 rounded-2xl nm-flat border border-white/40 text-center relative space-y-4">
+                        <div class="w-12 h-12 rounded-2xl nm-inset text-pink-500 font-fredoka font-bold flex items-center justify-center text-lg mx-auto">3</div>
+                        <h4 class="font-fredoka font-bold text-slate-800 text-base">Care Session</h4>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">Bring your animal companion in or let our team handle dynamic, anxiety-free wellness.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="p-6 rounded-2xl nm-flat border border-white/40 text-center relative space-y-4">
+                        <div class="w-12 h-12 rounded-2xl nm-inset text-cyan-500 font-fredoka font-bold flex items-center justify-center text-lg mx-auto">4</div>
+                        <h4 class="font-fredoka font-bold text-slate-800 text-base">After-Care Log</h4>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">Leave with fully detailed nutritional metrics and customized follow-up diagnostics.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQs inside inset accordion wells -->
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-pink-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Common Inquiries</span>
+                    <h3 class="font-fredoka text-3xl font-bold text-slate-800">Frequently Asked Questions</h3>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="rounded-2xl nm-flat border border-white/40 overflow-hidden">
+                        <button onclick="toggleAccordion('faq-1')" class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none font-fredoka font-bold text-slate-800 hover:text-brand-500 transition-colors text-sm">
+                            <span>How long does a standard grooming session take?</span>
+                            <i class="fa-solid fa-chevron-down transition-transform" id="faq-1-arrow"></i>
+                        </button>
+                        <div id="faq-1" class="hidden px-6 pb-4 text-xs text-slate-500 leading-relaxed">
+                            A standard pet grooming session generally runs between 1 to 2 hours depending on coat density, pet size, and how well the pet cooperates. Our priority is keeping a tranquil, stress-free environment.
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="rounded-2xl nm-flat border border-white/40 overflow-hidden">
+                        <button onclick="toggleAccordion('faq-2')" class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none font-fredoka font-bold text-slate-800 hover:text-brand-500 transition-colors text-sm">
+                            <span>Can I monitor my pet online during boarding sessions?</span>
+                            <i class="fa-solid fa-chevron-down transition-transform" id="faq-2-arrow"></i>
+                        </button>
+                        <div id="faq-2" class="hidden px-6 pb-4 text-xs text-slate-500 leading-relaxed">
+                            Yes! Our private hotel suites are integrated with encrypted, real-time webcam streams. Once your pet checks in, we send an access pin straight to your registered mobile phone.
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="rounded-2xl nm-flat border border-white/40 overflow-hidden">
+                        <button onclick="toggleAccordion('faq-3')" class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none font-fredoka font-bold text-slate-800 hover:text-brand-500 transition-colors text-sm">
+                            <span>What vaccinations are required before booking boarding slots?</span>
+                            <i class="fa-solid fa-chevron-down transition-transform" id="faq-3-arrow"></i>
+                        </button>
+                        <div id="faq-3" class="hidden px-6 pb-4 text-xs text-slate-500 leading-relaxed">
+                            For collective health security, we require signed vaccination records for DHLPP (dogs) and FVRCP (cats) dated within the last 12 months.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================= -->
+        <!-- ============================================= -->
+        <section id="view-contact" class="page-view space-y-20 pb-20 hidden">
+            <div class="px-4">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                    <span class="text-brand-600 font-fredoka font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+                    <h1 class="font-fredoka text-4xl font-bold text-slate-900 drop-shadow-[2px_2px_0_rgba(255,255,255,0.8)]">Contact Gopal Pet Shop</h1>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <!-- Contact Form Well -->
+                    <div class="lg:col-span-7 p-8 rounded-3xl nm-flat border border-white/40 space-y-6">
+                        <h3 class="font-fredoka font-bold text-xl text-slate-800">Send Us a Warm Message</h3>
+                        
+                        <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Full Name *</label>
+                                    <input type="text" id="contact-name" required class="w-full p-3 rounded-xl nm-input text-xs" placeholder="Your name">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Email Address *</label>
+                                    <input type="email" id="contact-email" required class="w-full p-3 rounded-xl nm-input text-xs" placeholder="Your email">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Phone Number</label>
+                                    <input type="text" id="contact-phone" class="w-full p-3 rounded-xl nm-input text-xs" placeholder="Phone number">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Inquiry Topic *</label>
+                                    <select id="contact-subject" required class="w-full p-3 rounded-xl nm-input text-xs">
+                                        <option value="" class="text-slate-400">Select subject...</option>
+                                        <option value="Adoption Query" class="text-slate-700">Adoptable Pet Query</option>
+                                        <option value="Supplies order" class="text-slate-700">Supply Delivery Order</option>
+                                        <option value="Grooming feedback" class="text-slate-700">Grooming Feedback</option>
+                                        <option value="Urgent vet aid" class="text-slate-700">Urgent Medical Aid</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Your Message *</label>
+                                <textarea id="contact-message" rows="4" required class="w-full p-3 rounded-xl nm-input text-xs" placeholder="Write message..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl nm-btn-accent font-fredoka font-bold text-sm">
+                                Submit Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Details Raised container -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div class="p-8 rounded-3xl nm-flat border border-white/40 space-y-6">
+                            <h3 class="font-fredoka font-bold text-xl text-slate-800">Store Directory</h3>
+                            
+                            <div class="space-y-5 text-slate-600 text-xs">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 rounded-xl nm-inset flex items-center justify-center text-brand-500 shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-slate-800">Store Address</h5>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">123 Pet Street, Happy Town, Sri Lanka</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 rounded-xl nm-inset flex items-center justify-center text-pink-500 shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-slate-800">Direct Phone</h5>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">+94 77 123 4567</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 rounded-xl nm-inset flex items-center justify-center text-cyan-500 shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-slate-800">Support Email</h5>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">info@gopalpetshop.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 rounded-xl nm-inset flex items-center justify-center text-purple-500 shrink-0">
+                                        <i class="fa-solid fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-slate-800">Business Hours</h5>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Mon - Sat: 8:00 AM - 7:00 PM</p>
+                                        <p class="text-[10px] text-slate-400">Sunday: 9:00 AM - 4:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Emergency Contact Well -->
+                        <div class="p-6 rounded-3xl nm-flat border border-white/40 flex items-start space-x-4 bg-red-50/50">
+                            <div class="w-12 h-12 rounded-full nm-inset text-red-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-truck-medical"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-fredoka font-bold text-red-800 text-sm">Emergency Vet Helpline</h4>
+                                <p class="text-[11px] text-red-600/80 mt-1 leading-relaxed">
+                                    Poisoning, choking, or severe cuts? Dial <span class="font-bold underline">+94 77 999 0000</span> immediately for rapid dispatcher help.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neumorphic Interactive Map block -->
+                <div class="p-6 rounded-3xl nm-flat border border-white/40 space-y-4 mt-12">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-fredoka font-bold text-slate-800 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-earth-asia text-brand-500"></i> Interactive Store Map
+                        </h4>
+                        <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full"><i class="fa-solid fa-circle text-[6px] mr-1"></i> HQ Live location</span>
+                    </div>
+
+                    <!-- Inner Sunken Well for Map -->
+                    <div class="h-64 rounded-2xl nm-inset relative overflow-hidden flex items-center justify-center cursor-crosshair" id="mock-map">
+                        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#334155_1.5px,transparent_1.5px)] [background-size:16px_16px]"></div>
+                        
+                        <!-- Coordinates readout -->
+                        <div class="absolute bottom-4 left-4 bg-slate-900/80 backdrop-blur-sm text-white px-3 py-1.5 rounded-xl text-[9px] pointer-events-none z-10 font-mono">
+                            <p id="map-coords">COORDS: LAT 6.9271° N, LON 79.8612° E</p>
+                        </div>
+
+                        <!-- Pulse Pin -->
+                        <div class="absolute top-[45%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                            <div class="absolute w-16 h-16 rounded-full bg-brand-500/20 animate-ping"></div>
+                            <div class="absolute w-8 h-8 rounded-full bg-brand-500/40 animate-pulse"></div>
+                            <div class="relative w-8 h-8 rounded-full bg-gradient-to-r from-brand-500 to-pink-500 shadow-md border border-white flex items-center justify-center text-white text-xs">
+                                <i class="fa-solid fa-paw"></i>
+                            </div>
+                            <span class="mt-2 bg-white text-slate-800 text-[10px] font-fredoka font-bold px-2.5 py-1 rounded-full shadow-sm">Gopal HQ</span>
+                        </div>
+
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] font-semibold text-slate-600 pointer-events-none">
+                            Hover/Move across coordinates
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Neumorphic Soft Footer block -->
+    <footer class="mt-16 border-t border-white/20 p-8 rounded-t-[40px] nm-flat">
+        <div class="max-w-7xl mx-auto py-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <!-- Brand details -->
+                <div class="md:col-span-4 space-y-4">
+                    <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl nm-inset flex items-center justify-center text-brand-500">
+                            <i class="fa-solid fa-paw text-xl"></i>
+                        </div>
+                        <span class="font-fredoka text-lg font-bold text-slate-800">Gopal Pet Shop</span>
+                    </a>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Ethical animal welfare, premium supply imports, luxury boarding setups, and veterinary diagnosis since 2015. Slogan: "Where tails wag, hearts heal, and families grow."
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="https://facebook.com" target="_blank" class="w-9 h-9 rounded-xl nm-btn text-slate-500 hover:text-brand-500 flex items-center justify-center text-xs transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="w-9 h-9 rounded-xl nm-btn text-slate-500 hover:text-brand-500 flex items-center justify-center text-xs transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" class="w-9 h-9 rounded-xl nm-btn text-slate-500 hover:text-brand-500 flex items-center justify-center text-xs transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation link list -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-fredoka font-bold text-slate-800 text-sm">Quick Links</h4>
+                    <ul class="grid grid-cols-2 gap-2 text-xs text-slate-500">
+                        <li><a href="#" onclick="navigateTo('home'); return false;" class="hover:text-brand-600 transition-all">Home Base</a></li>
+                        <li><a href="#" onclick="navigateTo('about'); return false;" class="hover:text-brand-600 transition-all">Our Story</a></li>
+                        <li><a href="#" onclick="navigateTo('gallery'); return false;" class="hover:text-brand-600 transition-all">Pets Gallery</a></li>
+                        <li><a href="#" onclick="navigateTo('services'); return false;" class="hover:text-brand-600 transition-all">Care Services</a></li>
+                        <li><a href="#" onclick="navigateTo('contact'); return false;" class="hover:text-brand-600 transition-all">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-fredoka font-bold text-slate-800 text-sm">Working Hours</h4>
+                    <div class="p-4 rounded-2xl nm-inset-sm space-y-1 text-xs text-slate-500">
+                        <p>Mon - Sat: 8:00 AM - 7:00 PM</p>
+                        <p>Sunday: 9:00 AM - 4:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer copyright bottom -->
+            <div class="border-t border-slate-300/40 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Gopal Pet Shop. Beautiful Neumorphic design.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:underline">Privacy Statement</a>
+                    <a href="#" class="hover:underline">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ============================================= -->
+    <!-- ============================================= -->
+
+    <!-- 1. Pet Adoption Detail Modal -->
+    <div id="pet-detail-modal" class="hidden fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true">
+        <!-- Backdrop blur overlay -->
+        <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" onclick="closePetModal()"></div>
+
+        <!-- Frame container -->
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative transform overflow-hidden rounded-[32px] nm-flat text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-2xl border border-white/60 flex flex-col md:flex-row max-h-[90vh] overflow-y-auto">
+                <!-- Close Badge -->
+                <button onclick="closePetModal()" class="absolute right-4 top-4 z-10 w-9 h-9 rounded-full nm-btn text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+
+                <!-- Picture Column -->
+                <div class="md:w-1/2 h-64 md:h-auto min-h-[300px] p-4">
+                    <div class="p-2 rounded-2xl nm-inset-sm h-full w-full">
+                        <img id="modal-pet-img" src="" alt="Adoptable Pet" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                </div>
+
+                <!-- Description details columns -->
+                <div class="md:w-1/2 p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span id="modal-pet-breed" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Breed</span>
+                        <h3 id="modal-pet-name" class="font-fredoka font-bold text-2xl text-slate-800 mt-1">Pet Name</h3>
+                        
+                        <div class="grid grid-cols-2 gap-3 mt-4">
+                            <div class="p-3 rounded-xl nm-inset-sm text-center">
+                                <p class="text-[9px] text-slate-400 font-semibold uppercase">Age</p>
+                                <p id="modal-pet-age" class="text-xs font-bold text-slate-800">Age</p>
+                            </div>
+                            <div class="p-3 rounded-xl nm-inset-sm text-center">
+                                <p class="text-[9px] text-slate-400 font-semibold uppercase">Category</p>
+                                <p id="modal-pet-cat" class="text-xs font-bold text-slate-800">Category</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 space-y-1">
+                            <h5 class="text-[10px] font-bold text-slate-600 uppercase">Personality Description</h5>
+                            <p id="modal-pet-desc" class="text-xs text-slate-500 leading-relaxed">Detailed info about this pet's likes, behaviors, and suitability.</p>
+                        </div>
+                    </div>
+
+                    <!-- Trigger action details -->
+                    <div class="pt-4 border-t border-slate-300/40">
+                        <button id="modal-pet-btn" class="w-full py-3.5 rounded-2xl nm-btn-accent font-fredoka font-bold text-sm">
+                            Adopt Pet Sweetheart <i class="fa-solid fa-heart ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 2. Reservation / Booking Modal -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" onclick="closeBookingModal()"></div>
+
+        <!-- Frame -->
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative transform overflow-hidden rounded-[32px] nm-flat border border-white/60 p-6 sm:w-full sm:max-w-md space-y-6">
+                <!-- Close Button -->
+                <button onclick="closeBookingModal()" class="absolute right-4 top-4 w-9 h-9 rounded-full nm-btn text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+
+                <div class="text-center space-y-1">
+                    <h3 class="font-fredoka font-bold text-xl text-slate-800">Reserve Service Slot</h3>
+                    <p id="booking-service-title" class="text-xs text-brand-600 font-semibold">Service: Selection</p>
+                </div>
+
+                <!-- Form -->
+                <form id="booking-form" onsubmit="submitBookingForm(event)" class="space-y-4">
+                    <input type="hidden" id="booking-service-name">
+                    <input type="hidden" id="booking-service-base-rate">
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Your Full Name *</label>
+                        <input type="text" id="book-name" required class="w-full p-2.5 rounded-xl nm-input text-xs" placeholder="e.g. Emily Silva">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Contact Number *</label>
+                        <input type="text" id="book-phone" required class="w-full p-2.5 rounded-xl nm-input text-xs" placeholder="e.g. +94 77 123 4567">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Preferred Date *</label>
+                            <input type="date" id="book-date" required class="w-full p-2.5 rounded-xl nm-input text-xs">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Preferred Time *</label>
+                            <select id="book-time" required class="w-full p-2.5 rounded-xl nm-input text-xs">
+                                <option value="09:00">09:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Total display -->
+                    <div class="p-4 rounded-xl nm-inset-sm flex justify-between items-center text-xs">
+                        <div>
+                            <p class="font-semibold text-slate-700">Estimated Total Due</p>
+                            <p class="text-[10px] text-slate-400">Paid inside store on service completion</p>
+                        </div>
+                        <span id="booking-estimated-price" class="font-fredoka font-bold text-base text-brand-600">$0.00</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-2xl nm-btn-accent font-fredoka font-bold text-sm">
+                        Submit Secure Booking <i class="fa-solid fa-check ml-1.5"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 3. Blog Reader Modal -->
+    <div id="blog-modal" class="hidden fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeBlogModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative transform overflow-hidden rounded-[32px] nm-flat border border-white/60 p-6 sm:w-full sm:max-w-lg space-y-4">
+                <button onclick="closeBlogModal()" class="absolute right-4 top-4 w-9 h-9 rounded-full nm-btn text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+                <h3 id="blog-title" class="font-fredoka font-bold text-xl text-slate-800">Blog Article</h3>
+                <div class="w-12 h-1 bg-brand-500 rounded-full"></div>
+                <div id="blog-body" class="text-slate-600 text-xs leading-relaxed space-y-3 pt-2"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Tactile Custom Toast Alert Layer -->
+    <div id="custom-toast" class="fixed bottom-6 right-6 z-[200] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-full p-4 rounded-2xl nm-flat border border-white flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl nm-inset text-emerald-500 flex items-center justify-center text-lg shrink-0" id="toast-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="flex-grow">
+            <h5 class="font-fredoka font-bold text-xs text-slate-800" id="toast-title">System Alert</h5>
+            <p class="text-[10px] text-slate-500 mt-0.5" id="toast-desc">Successfully executed.</p>
+        </div>
+        <button onclick="hideToast()" class="text-slate-400 hover:text-slate-600 transition-colors text-xs">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+
+    <!-- ============================================= -->
+    <!-- ============================================= -->
+    <script>
+        
+        // Comprehensive catalog of adoptable companion pets
+        const PETS_DATA = [
+            {
+                id: 1,
+                name: "Bella",
+                category: "dogs",
+                breed: "Golden Retriever",
+                age: "3 Months",
+                desc: "Extremely playful, social, and already familiar with basic recall triggers. Perfect for active households.",
+                img: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=500",
+                status: "Available",
+                statusColor: "bg-emerald-500",
+                featured: true
+            },
+            {
+                id: 2,
+                name: "Milo",
+                category: "cats",
+                breed: "British Shorthair",
+                age: "5 Months",
+                desc: "Highly relaxed kitty who enjoys soft cushions, quiet clock ticks, and premium dry salmon.",
+                img: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&q=80&w=500",
+                status: "Available",
+                statusColor: "bg-emerald-500",
+                featured: true
+            },
+            {
+                id: 3,
+                name: "Charlie",
+                category: "birds",
+                breed: "Cockatiel Bird",
+                age: "8 Months",
+                desc: "Vibrant yellow feathers. Has learned to whisper sweet musical sounds and sits calmly on a hand.",
+                img: "https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&q=80&w=500",
+                status: "Reserved",
+                statusColor: "bg-amber-500",
+                featured: true
+            },
+            {
+                id: 4,
+                name: "Daisy",
+                category: "rabbits",
+                breed: "Holland Lop",
+                age: "4 Months",
+                desc: "An incredibly fluffy lop bunny. Loves fresh organic romaine lettuce and soft back scratches.",
+                img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&q=80&w=500",
+                status: "Available",
+                statusColor: "bg-emerald-500",
+                featured: false
+            },
+            {
+                id: 5,
+                name: "Bubbles",
+                category: "fish",
+                breed: "Oranda Goldfish",
+                age: "2 Months",
+                desc: "A gorgeous dome-capped aquatic swimmer. Requires weekly structured water changes.",
+                img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&q=80&w=500",
+                status: "Available",
+                statusColor: "bg-emerald-500",
+                featured: false
+            },
+            {
+                id: 6,
+                name: "Coco",
+                category: "hamsters",
+                breed: "Syrian Hamster",
+                age: "3 Months",
+                desc: "Active late night runner. Play wheel and soft wood bedding are recommended for home setup.",
+                img: "https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&q=80&w=500",
+                status: "Available",
+                statusColor: "bg-emerald-500",
+                featured: false
+            },
+            {
+                id: 7,
+                name: "Rocky",
+                category: "dogs",
+                breed: "French Bulldog",
+                age: "6 Months",
+                desc: "Calm puppy with adorable floppy ears. Extremely gentle around children and indoor cats.",
+                img: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=500",
+                status: "Available",
+                statusColor: "bg-emerald-500",
+                featured: false
+            },
+            {
+                id: 8,
+                name: "Luna",
+                category: "cats",
+                breed: "Persian Cat",
+                age: "4 Months",
+                desc: "Premium white-coated feline. Requires grooming twice a week to maintain coat wellness.",
+                img: "https://images.unsplash.com/photo-1618826411640-d6df44dd3f7a?auto=format&fit=crop&q=80&w=500",
+                status: "Adopted",
+                statusColor: "bg-rose-500",
+                featured: false
+            },
+            {
+                id: 9,
+                name: "Sunny",
+                category: "birds",
+                breed: "Blue Budgie",
+                age: "6 Months",
+                desc: "A bright blue budget companion who thrives in sun-filled open spaces.",
+                img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=500",
+                status: "Available",
+                statusColor: "bg-emerald-500",
+                featured: false
+            }
+        ];
+
+        // Track global filter categorizations
+        let selectedCategory = 'all';
+
+        // Dynamic SPA single page routing
+        function navigateTo(targetPage) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Toggle visibility of targeted panel sections
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            const activePageElement = document.getElementById(`view-${targetPage}`);
+            if (activePageElement) {
+                activePageElement.classList.remove('hidden');
+            }
+
+            // Sync Header navigation styling (Desktop)
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn px-4 py-2 rounded-xl font-fredoka font-medium text-slate-600 transition-all text-sm";
+            });
+            const activeBtn = document.getElementById(`nav-${targetPage}`);
+            if (activeBtn) {
+                activeBtn.className = "nav-btn px-4 py-2 rounded-xl font-fredoka font-medium text-brand-600 bg-[#e6eef8] nm-inset-sm text-sm active";
+            }
+
+            // Sync Header navigation styling (Mobile)
+            document.querySelectorAll('[id^="m-nav-"]').forEach(btn => {
+                btn.className = "block w-full text-left px-4 py-3 rounded-xl font-fredoka text-base font-medium text-slate-700 transition-all";
+            });
+            const activeMBtn = document.getElementById(`m-nav-${targetPage}`);
+            if (activeMBtn) {
+                activeMBtn.className = "block w-full text-left px-4 py-3 rounded-xl font-fredoka text-base font-bold text-brand-600 bg-[#e6eef8] nm-inset-sm";
+            }
+        }
+
+        // Toggle drawer menu in Mobile layouts
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-xl';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars-staggered text-xl';
+            }
+        }
+
+        // Dynamic search filtering inside Pets Gallery
+        function handleGalleryFilter() {
+            const searchQuery = document.getElementById('gallery-search').value.toLowerCase();
+            const grid = document.getElementById('pets-gallery-grid');
+            const emptyState = document.getElementById('gallery-empty-state');
+            const counter = document.getElementById('gallery-counter');
+
+            let matchesCount = 0;
+            grid.innerHTML = '';
+
+            PETS_DATA.forEach(pet => {
+                const categoryMatches = (selectedCategory === 'all' || pet.category === selectedCategory);
+                const textMatches = (pet.name.toLowerCase().includes(searchQuery) || 
+                                     pet.breed.toLowerCase().includes(searchQuery) || 
+                                     pet.age.toLowerCase().includes(searchQuery));
+
+                if (categoryMatches && textMatches) {
+                    matchesCount++;
+                    grid.innerHTML += generatePetCardHtml(pet);
+                }
+            });
+
+            counter.innerText = `Showing ${matchesCount} Pet${matchesCount === 1 ? '' : 's'}`;
+
+            if (matchesCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Generate Neumorphic visual template layout for dynamically loaded pets
+        function generatePetCardHtml(pet) {
+            return `
+                <div class="rounded-3xl p-4 nm-flat border border-white/40 group cursor-pointer hover:scale-[1.01] transition-all duration-300" onclick="openPetModal(${pet.id})">
+                    <div class="h-56 rounded-2xl overflow-hidden relative p-1.5 nm-inset-sm">
+                        <img src="${pet.img}" alt="${pet.name}" class="w-full h-full object-cover rounded-xl" onerror="this.src='https://placehold.co/500x380/e6eef8/ea580c?text=${pet.name}'">
+                        <span class="absolute top-4 left-4 text-[10px] font-fredoka font-bold text-white px-3 py-1 rounded-full ${pet.statusColor} shadow-sm">${pet.status}</span>
+                        <span class="absolute bottom-4 right-4 bg-white/90 text-slate-800 font-fredoka font-bold text-[10px] px-2.5 py-1 rounded-full"><i class="fa-solid fa-cake-candles mr-1 text-brand-600"></i> ${pet.age}</span>
+                    </div>
+                    <div class="p-3 pt-4 space-y-2">
+                        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">${pet.breed}</p>
+                        <h4 class="font-fredoka font-bold text-slate-800 text-lg flex items-center justify-between">
+                            ${pet.name}
+                            <i class="fa-solid fa-arrow-right-long text-brand-500 text-sm opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                        </h4>
+                        <p class="text-[11px] text-slate-500 leading-relaxed line-clamp-2">${pet.desc}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Apply visual active focus state on category filtering tabs
+        function setGalleryCategory(cat) {
+            selectedCategory = cat;
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn";
+            });
+
+            const targetedBtn = document.getElementById(`cat-${cat}`);
+            if (targetedBtn) {
+                targetedBtn.className = "cat-btn px-5 py-2.5 rounded-xl text-xs font-fredoka font-bold transition-all nm-btn active bg-[#e6eef8] nm-inset-sm text-brand-600";
+            }
+
+            handleGalleryFilter();
+        }
+
+        // Detailed preview popups for pets
+        function openPetModal(petId) {
+            const pet = PETS_DATA.find(p => p.id === petId);
+            if (!pet) return;
+
+            document.getElementById('modal-pet-img').src = pet.img;
+            document.getElementById('modal-pet-img').onerror = function() {
+                this.src = `https://placehold.co/500x380/e6eef8/ea580c?text=${pet.name}`;
+            };
+            document.getElementById('modal-pet-name').innerText = pet.name;
+            document.getElementById('modal-pet-breed').innerText = pet.breed;
+            document.getElementById('modal-pet-age').innerText = pet.age;
+            document.getElementById('modal-pet-cat').innerText = pet.category.toUpperCase();
+            document.getElementById('modal-pet-desc').innerText = pet.desc;
+
+            const statusBadge = document.getElementById('modal-pet-status');
+            if (statusBadge) {
+                statusBadge.innerText = pet.status;
+                statusBadge.className = `absolute bottom-4 left-4 font-fredoka font-bold text-xs text-white px-3 py-1 rounded-full ${pet.statusColor}`;
+            }
+
+            const actionBtn = document.getElementById('modal-pet-btn');
+            if (pet.status === 'Available') {
+                actionBtn.className = "w-full py-3 rounded-xl nm-btn-accent font-fredoka font-bold text-sm text-center";
+                actionBtn.innerHTML = `Adopt ${pet.name} <i class="fa-solid fa-heart ml-1.5"></i>`;
+                actionBtn.onclick = function() {
+                    closePetModal();
+                    openBookingModal(`Adoption for ${pet.name}`, 0);
+                };
+            } else {
+                actionBtn.className = "w-full py-3 rounded-xl nm-inset-sm text-slate-400 font-fredoka font-bold text-sm text-center cursor-not-allowed";
+                actionBtn.innerHTML = `${pet.name} is ${pet.status}`;
+                actionBtn.onclick = null;
+            }
+
+            document.getElementById('pet-detail-modal').classList.remove('hidden');
+        }
+
+        function closePetModal() {
+            document.getElementById('pet-detail-modal').classList.add('hidden');
+        }
+
+        // Open service booking consultation wells with automatic calculator estimates
+        function openBookingModal(serviceName, baseRate) {
+            document.getElementById('booking-service-title').innerText = `Service: ${serviceName}`;
+            document.getElementById('booking-service-name').value = serviceName;
+            document.getElementById('booking-service-base-rate').value = baseRate;
+
+            document.getElementById('booking-estimated-price').innerText = baseRate === 0 ? "Free" : `$${baseRate.toFixed(2)}`;
+
+            const nextDay = new Date();
+            nextDay.setDate(nextDay.getDate() + 1);
+            const formattedDateString = nextDay.toISOString().split('T')[0];
+            document.getElementById('book-date').min = formattedDateString;
+            document.getElementById('book-date').value = formattedDateString;
+
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('booking-form').reset();
+        }
+
+        // Handle secure booking reservations
+        function submitBookingForm(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const service = document.getElementById('booking-service-name').value;
+
+            if (!name || !phone || !date) {
+                showToast("Missing Fields", "Please make sure to write full name and contact information.", "fa-solid fa-circle-exclamation", "text-amber-500");
+                return;
+            }
+
+            closeBookingModal();
+            showToast(
+                "Booking Submitted!",
+                `Your session for ${service} on ${date} at ${time} is registered. We will call you shortly.`,
+                "fa-solid fa-calendar-check",
+                "text-emerald-500"
+            );
+        }
+
+        // Validate and track client contact messages
+        function submitContactForm(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+            const subject = document.getElementById('contact-subject').value;
+
+            if (!name || !email || !message || !subject) {
+                showToast("Missing Fields", "All fields with asterisks are strictly required.", "fa-solid fa-circle-exclamation", "text-amber-500");
+                return;
+            }
+
+            document.getElementById('contact-form').reset();
+            showToast(
+                "Message Received!",
+                `Thank you ${name}. Our help desk will reply regarding your "${subject}" query inside 4 hours.`,
+                "fa-solid fa-envelope-circle-check",
+                "text-brand-500"
+            );
+        }
+
+        // Custom map tracking on coordinates
+        const mockMap = document.getElementById('mock-map');
+        if (mockMap) {
+            mockMap.addEventListener('mousemove', function(e) {
+                const mapRect = mockMap.getBoundingClientRect();
+                const relativeX = e.clientX - mapRect.left;
+                const relativeY = e.clientY - mapRect.top;
+
+                // Derive realistic geographic bounds matching Colombo Sri Lanka (6.9271° N, 79.8612° E)
+                const mappedLat = (6.9200 + (relativeY / mapRect.height) * 0.0150).toFixed(4);
+                const mappedLon = (79.8500 + (relativeX / mapRect.width) * 0.0250).toFixed(4);
+
+                document.getElementById('map-coords').innerText = `COORDS: LAT ${mappedLat}° N, LON ${mappedLon}° E`;
+            });
+        }
+
+        // Accordion expansions
+        function toggleAccordion(id) {
+            const panel = document.getElementById(id);
+            const arrow = document.getElementById(`${id}-arrow`);
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                arrow.style.transform = "rotate(180deg)";
+            } else {
+                panel.classList.add('hidden');
+                arrow.style.transform = "rotate(0deg)";
+            }
+        }
+
+        // Custom creative non-blocking Toast alert systems
+        let toastTrackerTimeout;
+        function showToast(title, desc, iconClass = "fa-solid fa-circle-check", iconColor = "text-emerald-500") {
+            const toast = document.getElementById('custom-toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastDesc = document.getElementById('toast-desc');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.innerText = title;
+            toastDesc.innerText = desc;
+            toastIcon.innerHTML = `<i class="${iconClass}"></i>`;
+            toastIcon.className = `w-10 h-10 rounded-xl nm-inset flex items-center justify-center text-lg shrink-0 ${iconColor}`;
+
+            toast.className = "fixed bottom-6 right-6 z-[200] transform translate-y-0 opacity-100 transition-all duration-300 max-w-sm w-full p-4 rounded-2xl nm-flat border border-white flex items-center space-x-3";
+
+            clearTimeout(toastTrackerTimeout);
+            toastTrackerTimeout = setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('custom-toast');
+            toast.className = "fixed bottom-6 right-6 z-[200] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-full p-4 rounded-2xl nm-flat border border-white flex items-center space-x-3";
+        }
+
+        // Dynamic blog detail readers
+        function showBlogModal(articleKeyword) {
+            const title = document.getElementById('blog-title');
+            const body = document.getElementById('blog-body');
+            
+            if (articleKeyword.includes('Diet')) {
+                title.innerText = "Dog Food Summer Nutrition Guide";
+                body.innerHTML = `
+                    <p><b>1. Hydration is Mandatory:</b> Make sure clean, cool drinking water is refilled in clay bowls three times daily. Keep water bowls out of direct sunlight.</p>
+                    <p><b>2. Add Moisture-Rich Organic Feeds:</b> Safe watermelon slices (completely seedless) or organic unsweetened cucumber chunks offer perfect vitamins alongside hydration.</p>
+                    <p><b>3. Avoid Heavy Meals during Peak Noon:</b> Warm temperatures slow down canine digestion. Serve primary high-protein kibbles during cooler mornings or early sunsets.</p>
+                `;
+            } else if (articleKeyword.includes('Whiskers')) {
+                title.innerText = "Feline Whisker Secrets Decoded";
+                body.innerHTML = `
+                    <p><b>1. Natural Navigational Radars:</b> Feline whiskers are deeply rooted inside rich nervous layers, enabling sensory detection of minor air pressure alterations.</p>
+                    <p><b>2. Judging Spatials:</b> A cat's whiskers are generally equal to their chest width, allowing cats to accurately judge if their bodies fit inside narrow spaces.</p>
+                    <p><b>3. Stress Factor (Whisker Fatigue):</b> Deep, narrow food bowls constantly tap whiskers, stressing them. Always prefer wide, shallow feeding plates.</p>
+                `;
+            } else {
+                title.innerText = "5 Steps to Pure Aquarium Tanks";
+                body.innerHTML = `
+                    <p><b>1. Don't Overfeed:</b> Leftover flakes quickly decay, releasing high amounts of toxic ammonia. Feed only what they consume in two minutes.</p>
+                    <p><b>2. Periodic Water Swaps:</b> Avoid draining the whole tank. Exchange precisely 15% to 20% of tank water every fortnight with dechlorinated water.</p>
+                    <p><b>3. Plant Natural Vegetation:</b> Live aquatic moss, anubias, or java ferns consume harmful nitrates naturally, generating healthy dissolved oxygen.</p>
+                `;
+            }
+
+            document.getElementById('blog-modal').classList.remove('hidden');
+        }
+
+        function closeBlogModal() {
+            document.getElementById('blog-modal').classList.add('hidden');
+        }
+
+        // Execute setups on window load
+        window.onload = function () {
+            // Render home view previews
+            const featuredList = document.getElementById('featured-pets-list');
+            if (featuredList) {
+                featuredList.innerHTML = '';
+                const featuredPets = PETS_DATA.filter(p => p.featured);
+                featuredPets.forEach(pet => {
+                    featuredList.innerHTML += generatePetCardHtml(pet);
+                });
+            }
+
+            // Init default gallery layout state
+            handleGalleryFilter();
+
+            // Open base SPA route
+            navigateTo('home');
+        }
+    </script>
+</body>
+</html>
